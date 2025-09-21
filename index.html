@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regalo</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #fff8dc;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      text-align: center;
+    }
+    button {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff1493;
+    }
+    .flowers, .message {
+      display: none;
+      margin-top: 20px;
+    }
+    .flower {
+      width: 60px;
+      height: 60px;
+      background: yellow;
+      border-radius: 50%;
+      position: relative;
+      margin: 10px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+    .flower::before, .flower::after {
+      content: "";
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: yellow;
+      border-radius: 50%;
+    }
+    .flower::before {
+      top: -30px;
+      left: 0;
+    }
+    .flower::after {
+      left: -30px;
+      top: 0;
+    }
+    .center {
+      width: 30px;
+      height: 30px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+      top: 15px;
+      left: 15px;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    .message {
+      font-size: 24px;
+      font-weight: bold;
+      color: #d2691e;
+      animation: fadeIn 2s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="giftBtn">Abrir regalo</button>
+    <div class="flowers" id="flowers">
+      <div class="flower"><div class="center"></div></div>
+      <div class="flower"><div class="center"></div></div>
+      <div class="flower"><div class="center"></div></div>
+      <div class="flower"><div class="center"></div></div>
+      <div class="flower"><div class="center"></div></div>
+    </div>
+    <div class="message" id="message">❤️ Te amo, eres la mejor del mundo ❤️</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("giftBtn");
+    const flowers = document.getElementById("flowers");
+    const message = document.getElementById("message");
+
+    btn.addEventListener("click", () => {
+      btn.style.display = "none";
+      flowers.style.display = "block";
+      message.style.display = "block";
+    });
+  </script>
+</body>
+</html>
